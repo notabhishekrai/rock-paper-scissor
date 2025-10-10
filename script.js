@@ -90,14 +90,23 @@ function playGame() {
   if (humanScore > computerScore) {
     console.log("=================================");
     console.log("YOU WIN THE GAME");
+    console.log(
+      "Final Score | You: " + humanScore + " || Computer: " + computerScore
+    );
     console.log("=================================");
   } else if (humanScore === computerScore) {
     console.log("=================================");
     console.log("DRAW");
+    console.log(
+      "Final Score | You: " + humanScore + " || Computer: " + computerScore
+    );
     console.log("=================================");
   } else {
     console.log("=================================");
     console.log("YOU LOSE THE GAME");
+    console.log(
+      "Final Score | You: " + humanScore + " || Computer: " + computerScore
+    );
     console.log("=================================");
   }
 }
