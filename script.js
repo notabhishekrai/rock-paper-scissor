@@ -9,3 +9,7 @@ let userInput = prompt("What's your choice?");
 function getHumanChoice(input) {
   return userInput;
 }
+
+function playRound(humanChoice, computerChoice = "rock") {
+  validatedHumanChoice = humanChoice.trim().toLowerCase();
+}
