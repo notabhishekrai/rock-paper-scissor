@@ -7,19 +7,43 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Welcome to Rock, Paper & Scissors!</h1>
-    <h3>| May the best player wins |</h3>
+    <div class="heading">
+      <h1>Welcome to Rock, Paper & Scissors!</h1>
+      <h2>| May the best player wins |</h2>
+    </div>
     <div class="header">
       <div class="scoreboard">
-        <div class="human-score score"></div>
+        <div class="human-score score">0</div>
         <span id="scoreboard-divider">:</span>
-        <div class="computer-score score"></div>
+        <div class="computer-score score">0</div>
       </div>
     </div>
     <div class="main">
-      <a href="#"><img src="icons/palm-svgrepo-com.svg" alt="Human palm" /></a
-      ><a href="#"><img src="icons/peace-svgrepo-com.svg" alt="Peace sign" /></a
-      ><a href="#"><img src="icons/rock-svgrepo-com.svg" alt="Human Fist" /></a>
+      <figure>
+        <img
+          src="icons/palm-svgrepo-com.svg"
+          alt="Human palm"
+          width="120px"
+          height="120px"
+        />
+      </figure>
+      <figure>
+        <img
+          src="icons/peace-svgrepo-com.svg"
+          alt="Peace sign"
+          width="120px"
+          height="120px"
+        />
+      </figure>
+      <figure>
+        <img
+          src="icons/rock-svgrepo-com.svg"
+          alt="Human Fist"
+          width="120px"
+          height="120px"
+          id="odd"
+        />
+      </figure>
     </div>
     <script src="script.js"></script>
   </body>
