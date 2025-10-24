@@ -77,16 +77,17 @@ body {
       height: 100%;
       object-fit: cover;
     }
-    img:hover {
-      transform: rotate(90deg);
-    }
 
     #odd {
       transform: rotate(-90deg);
     }
-    #odd:hover {
-      transform: rotate(0deg);
-    }
+  }
+
+  figure:hover img {
+    transform: rotate(90deg);
+  }
+  figure:hover #odd {
+    transform: rotate(0deg);
   }
 }
 
