@@ -4,11 +4,6 @@ const computerScoreHolder = document.querySelector(
 );
 const message = document.querySelector(".message");
 
-//signal to determine choice of user to later compare with computer
-// rock.value = 0;
-// paper.value = 1;
-// scissor.value = 2;
-
 function getComputerChoice() {
   return Math.floor(Math.random() * 3);
 }
@@ -22,39 +17,43 @@ function stopGame() {
     message.textContent = `Sheesh! It's a draw! ${hScore} to ${cScore}`;
   }
 
-  choices.forEach((img) => (img.style.pointerEvents = "none"));
+  choices.forEach((img) => img.removeEventListener("click", playRound));
 }
 let round = 1;
 let hScore = 0;
 let cScore = 0;
+let maxRound = 10;
 function updateScore() {
   computerScoreHolder.textContent = cScore;
   humanScoreHolder.textContent = hScore;
-  round++;
 }
 
 function playRound(event) {
   let humanChoice = Number(event.target.getAttribute("data-value"));
   let computerChoice = getComputerChoice();
-  let maxRound = 11;
 
   if (humanChoice == 0 && computerChoice == 0) {
-    message.textContent = "Round " + round + " | It's a draw!";
+    message.textContent =
+      "Round " + round + " of " + maxRound + " | It's a draw!";
     updateScore();
   } else if (humanChoice == 0 && computerChoice == 1) {
-    message.textContent = "Round " + round + " | You lose! Paper beats Rock!";
+    message.textContent =
+      "Round " + round + " of " + maxRound + " | You lose! Paper beats Rock!";
     cScore++;
     updateScore();
   } else if (humanChoice == 0 && computerChoice == 2) {
-    message.textContent = "Round " + round + " | You win! Rock beats Scissor!";
+    message.textContent =
+      "Round " + round + " of " + maxRound + " | You win! Rock beats Scissor!";
     hScore++;
     updateScore();
   } else if (humanChoice == 1 && computerChoice == 0) {
-    message.textContent = "Round " + round + " | You win! Paper beats Rock!";
+    message.textContent =
+      "Round " + round + " of " + maxRound + " | You win! Paper beats Rock!";
     hScore++;
     updateScore();
   } else if (humanChoice == 1 && computerChoice == 1) {
-    message.textContent = "Round " + round + " | It's a draw!";
+    message.textContent =
+      "Round " + round + " of " + maxRound + " | It's a draw!";
     updateScore();
   } else if (humanChoice == 1 && computerChoice == 2) {
     message.textContent =
@@ -78,6 +77,8 @@ function playRound(event) {
   if (round === maxRound) {
     message.textContent = "Max round reached";
     stopGame();
+  } else {
+    round++;
   }
 }
 
