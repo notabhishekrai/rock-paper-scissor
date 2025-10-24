@@ -1,16 +1,92 @@
-const humanScore = document.querySelector(".human-score > .score-number");
-const computerScore = document.querySelector(".computer-score > .score-number");
+const humanScoreHolder = document.querySelector(".human-score > .score-number");
+const computerScoreHolder = document.querySelector(
+  ".computer-score > .score-number"
+);
 const message = document.querySelector(".message");
 
-const rock = document.querySelector("#rock");
-const paper = document.querySelector("#paper");
-const scissor = document.querySelector("#scissor");
-
 //signal to determine choice of user to later compare with computer
-rock.value = 0;
-paper.value = 1;
-scissor.value = 2;
+// rock.value = 0;
+// paper.value = 1;
+// scissor.value = 2;
 
-let computerChoice = function () {
+function getComputerChoice() {
   return Math.floor(Math.random() * 3);
-};
+}
+
+function stopGame() {
+  if (hScore < cScore) {
+    message.textContent = `Oh no! You lose! ${hScore} to ${cScore}`;
+  } else if (hScore > cScore) {
+    message.textContent = `Congratulations! You win! ${hScore} to ${cScore}`;
+  } else {
+    message.textContent = `Sheesh! It's a draw! ${hScore} to ${cScore}`;
+  }
+
+  choices.forEach((img) => (img.style.pointerEvents = "none"));
+}
+let round = 1;
+let hScore = 0;
+let cScore = 0;
+function updateScore() {
+  computerScoreHolder.textContent = cScore;
+  humanScoreHolder.textContent = hScore;
+  round++;
+}
+
+function playRound(event) {
+  let humanChoice = Number(event.target.getAttribute("data-value"));
+  let computerChoice = getComputerChoice();
+  let maxRound = 11;
+
+  if (humanChoice == 0 && computerChoice == 0) {
+    message.textContent = "Round " + round + " | It's a draw!";
+    updateScore();
+  } else if (humanChoice == 0 && computerChoice == 1) {
+    message.textContent = "Round " + round + " | You lose! Paper beats Rock!";
+    cScore++;
+    updateScore();
+  } else if (humanChoice == 0 && computerChoice == 2) {
+    message.textContent = "Round " + round + " | You win! Rock beats Scissor!";
+    hScore++;
+    updateScore();
+  } else if (humanChoice == 1 && computerChoice == 0) {
+    message.textContent = "Round " + round + " | You win! Paper beats Rock!";
+    hScore++;
+    updateScore();
+  } else if (humanChoice == 1 && computerChoice == 1) {
+    message.textContent = "Round " + round + " | It's a draw!";
+    updateScore();
+  } else if (humanChoice == 1 && computerChoice == 2) {
+    message.textContent =
+      "Round " + round + " | You lose! Scissor beats Paper!";
+    cScore++;
+    updateScore();
+  } else if (humanChoice == 2 && computerChoice == 0) {
+    message.textContent =
+      "Round " + round + " | You lose! Rock beats Scissors!";
+    cScore++;
+    updateScore();
+  } else if (humanChoice == 2 && computerChoice == 1) {
+    message.textContent = "Round " + round + " | You win! Scissor beats Paper";
+    hScore++;
+    updateScore();
+  } else if (humanChoice == 2 && computerChoice == 2) {
+    message.textContent = "Round " + round + " | It's a draw!";
+    updateScore();
+  }
+
+  if (round === maxRound) {
+    message.textContent = "Max round reached";
+    stopGame();
+  }
+}
+
+const choices = document.querySelectorAll(".choice");
+
+function playGame() {
+  choices.forEach((img) => {
+    img.addEventListener("click", playRound);
+  });
+}
+
+playGame();

@@ -64,29 +64,28 @@ body {
   gap: 32px;
   border-radius: 8px;
   border: 1px solid yellow;
-  figure {
+
+  img {
     width: 120px;
+    height: 120px;
     cursor: pointer;
     border: 1px solid white;
-    padding: 16px;
     border-radius: 50%;
-
-    img {
-      aspect-ratio: 1;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    #odd {
-      transform: rotate(-90deg);
-    }
+    padding: 16px;
+    aspect-ratio: 1;
   }
 
-  figure:hover img {
+  #rock {
+    transform: rotate(-90deg);
+  }
+
+  #paper:hover {
     transform: rotate(90deg);
   }
-  figure:hover #odd {
+  #scissor:hover {
+    transform: rotate(90deg);
+  }
+  #rock:hover {
     transform: rotate(0deg);
   }
 }
