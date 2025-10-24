@@ -40,8 +40,10 @@ body {
   .score {
     flex: 1;
     text-align: center;
-    font-size: 120px;
     color: white;
+    .score-number {
+      font-size: 120px;
+    }
   }
 
   #scoreboard-divider {
